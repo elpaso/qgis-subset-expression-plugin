@@ -75,7 +75,7 @@ class ConfigWidget(QgsOptionsPageWidget):
 
         for row in range(len(self.vector_layers)):
             exp_checked = 1 if self.mLayerTableWidget.item(row, 0).checkState() == Qt.Checked else 0
-            exp_text = self.mLayerTableWidget.item(row, 2).data(Qt.DisplayRole).strip()
+            exp_text = str(self.mLayerTableWidget.item(row, 2).data(Qt.DisplayRole)).strip()
             layer = self.vector_layers[row]
             store_subset_expression(layer, exp_text, exp_checked, self.iface)
 
